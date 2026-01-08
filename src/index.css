@@ -1,0 +1,117 @@
+/* Custom styles - Pico CSS handles most of the base styling */
+
+/* Optimize rendering */
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grid customization for creator cards - override Pico's default grid */
+.grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 1.5rem !important;
+}
+
+/* Horizontal card layout */
+.creator-card-horizontal {
+  height: 300px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.card-image-container {
+  position: relative;
+  width: 40%;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: 0 !important;
+}
+
+.card-icons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  color: #0070f3;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.card-content header {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.card-content h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.card-content footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Card description truncation */
+.card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  margin: 0.5rem 0;
+}
+
+/* Responsive grid for mobile */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .creator-card-horizontal {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  
+  .card-image-container {
+    width: 100%;
+    height: 200px;
+  }
+}
